@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Traffic Light</title>
+  <style>
+    .light {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: gray;
+      margin: 10px auto;
+    }
+
+    .active-red {
+      background-color: red;
+    }
+
+    .active-green {
+      background-color: green;
+    }
+
+    .active-yellow {
+      background-color: yellow;
+    }
+
+    .container {
+      width: 120px;
+      background: black;
+      padding: 10px;
+      margin: auto;
+      border-radius: 10px;
+    }
+
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="red" class="light"></div>
+    <div id="green" class="light"></div>
+    <div id="yellow" class="light"></div>
+  </div>
+
+  <button onclick="changeLight()">Change Light</button>
+
+  <script>
+    let currentLight = "red"; // variable to track current light
+
+    function changeLight() {
+      // remove active classes first
+      document.getElementById("red").classList.remove("active-red");
+      document.getElementById("green").classList.remove("active-green");
+      document.getElementById("yellow").classList.remove("active-yellow");
+
+      // if-else to decide next light
+      if (currentLight === "red") {
+        currentLight = "green";
+        document.getElementById("green").classList.add("active-green");
+      } 
+      else if (currentLight === "green") {
+        currentLight = "yellow";
+        document.getElementById("yellow").classList.add("active-yellow");
+      } 
+      else {
+        currentLight = "red";
+        document.getElementById("red").classList.add("active-red");
+      }
+    }
+
+    // Initially turn on red
+    document.getElementById("red").classList.add("active-red");
+  </script>
+
+</body>
+</html>
